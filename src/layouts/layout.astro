@@ -9,6 +9,8 @@ interface Props {
 }
 
 const { title } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const description = "Software Engineer based in the UK, currently working at Barclays.";
 ---
 
 <!doctype html>
@@ -16,26 +18,21 @@ const { title } = Astro.props;
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>{title || "Kamil Zak — Software Engineer"}</title>
+    <title>{title}</title>
+    <link rel="canonical" href={canonical} />
 
-    <meta
-      name="description"
-      content="Software Engineer based in the UK, currently working at Barclays."
-    />
-    <meta name="keywords" content="Kamil, Zak, k9mil, Software Engineer, Software Developer" />
+    <meta name="description" content={description} />
     <meta name="author" content="Kamil Zak" />
 
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title || "Kamil Zak — Software Engineer"} />
+    <meta property="og:url" content={canonical.href} />
+    <meta property="og:title" content={title} />
     <meta property="og:site_name" content="Kamil Zak" />
-    <meta
-      property="og:description"
-      content="Software Engineer based in the UK, currently working at Barclays."
-    />
+    <meta property="og:description" content={description} />
 
     <link
       rel="preload"
-      href="/fonts/OverusedGroteskRoman-VF.woff2"
+      href="/fonts/overused-grotesk.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -45,11 +42,10 @@ const { title } = Astro.props;
     <Analytics />
   </head>
   <body
-    class="bg-[#FCFCFB] flex text-[#1b1b1b] justify-center px-6 lg:px-0 lg:pl-24 lg:justify-start"
+    class="px-6 py-12 font-sans text-body antialiased
+      md:flex md:min-h-svh md:flex-col md:justify-center md:px-8 lg:px-12 xl:px-16 2xl:px-gutter"
   >
-    <main
-      class="flex flex-col w-full max-w-[32.5rem] lg:max-w-[42rem] items-center min-h-screen justify-center py-24 lg:py-8"
-    >
+    <main class="mx-auto w-full max-w-content md:mx-0 md:max-w-profile">
       <slot />
     </main>
   </body>
